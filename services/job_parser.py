@@ -3,7 +3,7 @@ from groq import Groq
 from dotenv import load_dotenv
 import json
 from models.job import JobD
-from config import MODEL_NAME, TEMPERATURE, JOB_DESCRIPTION
+from config import MODEL_NAME, TEMPERATURE
 
 load_dotenv()
 my_api_key = os.getenv("GROQ_API_KEY")

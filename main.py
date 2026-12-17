@@ -1,15 +1,37 @@
 from pathlib import Path
 import time
 
-from config import JOB_DESCRIPTION
 from services.extractor import extract_text
 from services.job_parser import parse_job_description
 from services.resume_parser import parse_resume
 from services.matcher import final_score
 
+# Get job description from JD folder
+jd_folder = Path("JD")
 
-# Parse the job description once
-job = parse_job_description(JOB_DESCRIPTION)
+jd_files = [
+    file for file in jd_folder.iterdir()
+    if file.is_file() and file.suffix.lower() in [".pdf", ".docx"]
+]
+
+if len(jd_files) == 0:
+    raise FileNotFoundError("No PDF or DOCX job description found in JD folder.")
+
+if len(jd_files) > 1:
+    raise ValueError("Please keep only one job description in the JD folder.")
+
+jd_file_path = jd_files[0]
+
+# Extract job description text
+job_description_text = extract_text(jd_file_path).strip()
+
+if not job_description_text:
+    raise ValueError("The job description document contains no extractable text.")
+
+print(f"\nSuccessfully extracted JD: {jd_file_path.name}")
+
+# Parse job description once
+job = parse_job_description(job_description_text)
 
 resume_folder = Path("resumes")
 all_results = []

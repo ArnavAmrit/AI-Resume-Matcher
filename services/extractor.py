@@ -35,7 +35,7 @@ def _extract_docx(file_path: Path) -> str:
 
 
 def extract_text(file_path: Path) -> str:
-    """Extract text from a supported resume file."""
+    """Extract text from a supported PDF or DOCX document."""
 
     extension = file_path.suffix.lower()
 
