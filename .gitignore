@@ -19,3 +19,6 @@ output/
 .vscode/
 resumes/*
 !resumes/.gitkeep
+
+JD/*
+!JD/.gitkeep
