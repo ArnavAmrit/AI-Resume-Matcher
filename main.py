@@ -33,6 +33,9 @@ print(f"\nSuccessfully extracted JD: {jd_file_path.name}")
 # Parse job description once
 job = parse_job_description(job_description_text)
 
+print("\n========== EXTRACTED JOB DATA ==========")
+print(job.model_dump())
+
 resume_folder = Path("resumes")
 all_results = []
 
@@ -50,6 +53,11 @@ for file_path in resume_folder.iterdir():
     # Step 2: Parse resume
     resume = parse_resume(resume_text)
 
+    print("\n========== EXTRACTED RESUME DATA ==========")
+    print("Skills:", resume.skills)
+    print("Experience:", resume.experiences)
+    print("Education:", resume.education)
+
     # Optional: Avoid API rate limits
     time.sleep(5)
 
@@ -62,9 +70,14 @@ for file_path in resume_folder.iterdir():
     print(f"Score: {match.score}%")
 
     all_results.append({
-        "name": resume.name,
+        "name": match.candidate_name,
         "score": match.score,
-        "details": match.details
+        "matching_skills": match.matching_skills,
+        "missing_required_skills": match.missing_required_skills,
+        "missing_preferred_skills": match.missing_preferred_skills,
+        "experience_requirement_met": match.experience_requirement_met,
+        "education_requirement_met": match.education_requirement_met,
+        "verdict": match.verdict
     })
 
 
@@ -82,11 +95,25 @@ print("\n========== TOP 2 CANDIDATES ==========")
 
 for candidate in top_2:
     print(f"\n{candidate['name']} - {candidate['score']}%")
-    print(candidate["details"])
+    print({
+    "matching_skills": candidate["matching_skills"],
+    "missing_required_skills": candidate["missing_required_skills"],
+    "missing_preferred_skills": candidate["missing_preferred_skills"],
+    "experience_requirement_met": candidate["experience_requirement_met"],
+    "education_requirement_met": candidate["education_requirement_met"],
+    "verdict": candidate["verdict"]
+})
 
 
 print("\n========== LOWEST 2 CANDIDATES ==========")
 
 for candidate in lowest_2:
     print(f"\n{candidate['name']} - {candidate['score']}%")
-    print(candidate["details"])
+    print({
+    "matching_skills": candidate["matching_skills"],
+    "missing_required_skills": candidate["missing_required_skills"],
+    "missing_preferred_skills": candidate["missing_preferred_skills"],
+    "experience_requirement_met": candidate["experience_requirement_met"],
+    "education_requirement_met": candidate["education_requirement_met"],
+    "verdict": candidate["verdict"]
+})
